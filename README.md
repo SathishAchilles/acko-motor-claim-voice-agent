@@ -1,7 +1,7 @@
 # Acko motor claim voice agent
 A policy holder calls after an accident. The agent verifies them, registers a new claim after a clear yes, or gives the status of an existing one, in **English or Hindi**. Student project with test data, not Acko's real line.
 
-**Try it:** https://sathishachilles.github.io/acko-motor-claim-voice-agent/ · **Agent ID:** `d5cc3de5-fc5d-445f-8459-15e6ff95c86b`
+**Try it:** https://sathishachilles.github.io/acko-motor-claim-voice-agent/ · **Agent ID:** `d5cc3de5-fc5d-445f-8459-15e6ff95c86b` · **Bolna version:** `final-2026-12-23` (git tag of the same name)
 
 **Test caller:** policy POL-100101, born 22 May 1980 (new claim). POL-100102, born 3 September 1987 (claim status).
 
