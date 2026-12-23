@@ -1,0 +1,22 @@
+# Decisions
+## Yours (answered 23 Dec)
+| Question | Choice | What it gives up |
+|---|---|---|
+| Prepared material | Allowed by Arvind, as you confirmed | - |
+| Two failed checks | Policy number and date of birth counted separately, one retry each | Longer calls, slightly more guesses |
+| Lapsed policy, accident before the lapse | Transfer to a human; the agent does not judge cover | Some human time |
+| Renewal call | Agent notes it and promises no time | The caller gets no firm commitment |
+
+## Mine, change any you would not defend
+| Choice | Why | Gave up | At 10,000 calls a day |
+|---|---|---|---|
+| Injury and dispute come before verification | L70 "at once"; no data is shared | The human starts without a verified caller | Same |
+| Renewal request saved as a Bolna post-call field `renewal_callback_requested` | "I've noted it" must be true, and the API cannot store it | Someone must read the call record | Send it to the CRM |
+| Ask the accident date on a lapsed policy | Otherwise a covered caller is turned away without knowing | One extra question | Same |
+| Never retry `file_claim` | A retry could file twice | Some calls need a human | Ask Acko for a duplicate-safe API |
+| Ownership checked in the prompt | The API returns any claim to anyone with the key | A prompt rule can fail | **Move the check into the API** |
+| Simple agent, one prompt per language | Fastest to build and test | Hard-coded step control | Graph agent if steps get skipped |
+| gpt-4.1-mini; Sarvam speech in and out | Seen working on this account; handles mixed Hindi and English | Not compared with others today | Compare on real calls; Enterprise contract |
+| Backup models from other vendors | One vendor failing should not end the call | Configured, not seen taking over | Test failover |
+| No server or database | The sandbox is the record; nothing in the case needs one | No reporting | Add monitoring and sampled call review |
+| Call page on GitHub Pages | Uses only your own GitHub account | - | Acko's own phone line |

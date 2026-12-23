@@ -1,0 +1,6 @@
+.env
+.env.*
+docs/statement.txt
+*.mp3
+*.wav
+.DS_Store
