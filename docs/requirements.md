@@ -11,7 +11,7 @@
 | R5 | No amount, no approval; a surveyor decides | L48-49 |
 | R6 | Only the caller's own claim | L50-51 "its policy_number must match the verified policy" |
 | R7 | English and Hindi, follow the caller when they switch | L52-53 |
-| R8 | Transfer for injury, dispute, or two failed checks | L54-55; L69-71 "Stop. Transfer to a human at once" |
+| R8 | Transfer for injury, dispute, or two failed checks (**simulated by choice**, see R16) | L54-55; L69-71 "Stop. Transfer to a human at once" |
 | R9 | Lapsed policy: do not file, offer a renewal call from a colleague | L65-68 |
 | R10 | New claim: give the claim number slowly, and the next step | L36-37 |
 | R11 | Status: give status, next step and missing documents | L37-38 |

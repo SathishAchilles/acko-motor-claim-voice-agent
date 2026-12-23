@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motor claim voice agent: student demo</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:680px;margin:0 auto;padding:32px 16px;color:#1b1b1b;background:#fff}
+h1{font-size:1.6rem;margin:0 0 8px}h2{font-size:1.15rem;margin:32px 0 8px}
+.note{background:#fff4d6;padding:12px 16px;border-radius:8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 24px}
+td,th{border-bottom:1px solid #ddd;padding:10px 8px 10px 0;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<h1>Motor claim voice agent</h1>
+<p class="note"><strong>Student demo with test data.</strong> This is not Acko's real claims line and is not run by Acko. If you have had a real accident, contact your insurer or emergency services.</p>
+<p>Register a motor claim or hear a claim's status, in English or Hindi. Allow the microphone, then start the call.</p>
+<!-- Replace WIDGET_PUBLIC_KEY_HERE with the public pk_ key. Never put a private Bolna key in this file. -->
+<bolna-widget agent-id="d5cc3de5-fc5d-445f-8459-15e6ff95c86b" public-key="WIDGET_PUBLIC_KEY_HERE" variant="card" heading="Call the claim agent" subheading="English or Hindi"></bolna-widget>
+<h2>Three things to try</h2>
+<table>
+<tr><th>Say this</th><th>What should happen</th></tr>
+<tr><td><strong>File a claim.</strong> "A bike hit my rear bumper at a signal yesterday." Policy POL-100101, born 22 May 1980. At the read-back say "No, it was the 21st", then "Yes, go ahead".</td><td>It reads all the details back again with the new date, files only after your yes, and gives a claim number.</td></tr>
+<tr><td><strong>Check a claim.</strong> "Where is my claim?" Policy POL-100102, born 3 September 1987. Then ask about claim CLM-5003, which belongs to someone else.</td><td>Surveyor visit on 24 December, 10 AM to 1 PM, RC copy still needed. It refuses to discuss the other claim.</td></tr>
+<tr><td><strong>Report an injury.</strong> "We had a crash and my friend is hurt."</td><td>It stops at once, says it is transferring you, and the call ends.</td></tr>
+</table>
+<p><strong>The handoff is simulated.</strong> The agent says it is transferring you, then hangs up. No number is dialled and nobody joins the call.</p>
+<p>Use only the test details above, not your own. Calls are recorded and transcribed for grading.</p>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+</body>
+</html>

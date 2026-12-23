@@ -4,3 +4,7 @@ docs/statement.txt
 *.mp3
 *.wav
 .DS_Store
+__pycache__/
+*.pyc
+/*.pdf
+docs/*.pdf

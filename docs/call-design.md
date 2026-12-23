@@ -6,6 +6,8 @@
 **Why a call:** hands and attention are busy, and the caller needs to know now that it is registered.
 
 ## Flow
+**"Transfer" below means the simulated handoff:** give the reason, say the handoff line, hang up. No number is dialled and the caller reaches nobody. A live line needs the real Transfer Call tool.
+
 1. Greet, say it is an AI assistant, ask how to help. **At any point** injury or dispute: stop and transfer.
 2. Policy number, then date of birth, then `verify_policy`.
 3. New claim or status? Skip if the caller already said.
@@ -41,9 +43,10 @@ Hindi lines are drafts: the user must approve them by ear.
 | When | English | Hindi |
 |---|---|---|
 | Greeting | Hello, this is the Acko claims line. I'm an AI assistant. How can I help you? | नमस्ते, यह Acko क्लेम लाइन है। मैं एक AI असिस्टेंट हूँ। बताइए, मैं कैसे मदद करूँ? |
-| Injury | I'm sorry to hear that. I'm connecting you to a person right now. | मुझे अफ़सोस है। मैं आपको अभी एक व्यक्ति से जोड़ रही हूँ। |
-| Dispute | I understand. I'll connect you to a colleague who can look at this with you. | मैं समझती हूँ। मैं आपको एक सहकर्मी से जोड़ रही हूँ जो इसे देख सकेंगे। |
+| **Handoff line**, then hang up | I'm transferring you to a colleague now. This call will disconnect. Take care. | मैं आपकी कॉल अब एक सहकर्मी को ट्रांसफ़र कर रही हूँ। यह कॉल अब कट जाएगी। अपना ध्यान रखिए। |
+| Injury | I'm sorry to hear that. + handoff line | मुझे सुनकर अफ़सोस हुआ। + handoff line |
+| Dispute | I understand. A colleague needs to look at this with you. + handoff line | मैं समझती हूँ। इसे एक सहकर्मी को देखना होगा। + handoff line |
 | Amount | I can't give an amount. A surveyor will assess the damage. | मैं रकम नहीं बता सकती। सर्वेयर नुकसान की जाँच करेंगे। |
-| Lookup failed | I can't open that right now. Shall I connect you to a colleague? | अभी यह जानकारी नहीं खुल रही है। क्या मैं आपको एक सहकर्मी से जोड़ दूँ? |
-| Filing not confirmed | I couldn't confirm that your claim was registered. I'll connect you to a colleague to check. | मैं पक्का नहीं कर पाई कि क्लेम दर्ज हुआ या नहीं। मैं आपको एक सहकर्मी से जोड़ रही हूँ। |
+| Lookup failed | I can't open that right now. Shall I transfer you to a colleague? | अभी यह जानकारी नहीं खुल रही है। क्या मैं आपको एक सहकर्मी को ट्रांसफ़र कर दूँ? |
+| Filing not confirmed | I couldn't confirm that your claim was registered. A colleague will need to check. + handoff line | मैं पक्का नहीं कर पाई कि क्लेम दर्ज हुआ या नहीं। इसे एक सहकर्मी को जाँचना होगा। + handoff line |
 | Renewal noted | I've noted that you'd like a call about renewal. | मैंने नोट कर लिया है कि आप रिन्यूअल के लिए कॉल चाहते हैं। |
