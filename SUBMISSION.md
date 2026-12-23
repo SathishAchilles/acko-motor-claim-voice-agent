@@ -7,7 +7,7 @@ From the case, L423-446. One row in the sheet; late edits are not graded.
 | Company / use case | Done | Acko, motor claim voice agent |
 | Bolna Agent ID | Done | `d5cc3de5-fc5d-445f-8459-15e6ff95c86b` |
 | Bolna API key, 30-day expiry | **You** | Paste in the sheet only. Check the expiry is 30 days |
-| Web-call or test phone link | **Published, not proven** | https://sathishachilles.github.io/acko-motor-claim-voice-agent/ needs one completed call in a private window |
+| Web-call or test phone link | **Working** | https://sathishachilles.github.io/acko-motor-claim-voice-agent/ one full voice call completed on 23 Dec (run cb0d5007). Recheck in a private window before submitting |
 | Pitch deck link, view access | **Missing** | First version in `deck/`; you choose where to share it and set view access |
 | GitHub or Drive folder: prompt, tool JSON, test log | Done | https://github.com/SathishAchilles/acko-motor-claim-voice-agent |
 
