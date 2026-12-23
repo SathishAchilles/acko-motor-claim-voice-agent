@@ -25,7 +25,9 @@ Buyer: head of customer support (L371). Every slide number needs its source or t
 
 **Break-even is about ₹40,800 per agent a month.** At $0.04 a minute it is about ₹27,200. So cost alone is a weak pitch against cheap seats. Lead with calls answered at once, day and night, in two languages, and claims registered correctly the first time; use cost as support. The number to ask Acko for is its real cost per agent.
 
-**Update after the model change:** Bolna now estimates about $0.11 a minute. On the same assumptions a 4-minute call costs about ₹40.5 before transfers, and break-even rises to about ₹74,800 per agent a month. Replace with measured cost.
+**Update after the model change:** Bolna now estimates about $0.11 a minute. On the same assumptions a 4-minute call costs about ₹40.5 before transfers, and break-even rises to about ₹74,800 per agent a month. 
+
+**Measured on five voice calls, 23 Dec:** $0.94 for 9.5 minutes, about **$0.10 a minute**. On the same assumptions a 4-minute call costs about ₹36.6 before transfers, and break-even is about ₹67,700 per agent a month. The five calls averaged 1.9 minutes, but they were short tests, so the 4-minute assumption stays. The deck keeps the higher $0.11 estimate.
 
 ## Pilot (draft)
 Four weeks, new-claim and status calls only, a human always reachable. Main metric: share of verified callers who finish without a human. **Go** if it is 70% or more with no claim filed without a clear yes and no data shared with the wrong person. **Stop** on either of those two. The 70% is our estimate.

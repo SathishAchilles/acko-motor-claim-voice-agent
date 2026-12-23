@@ -44,6 +44,6 @@ flowchart TD
 - **The handoff is simulated and the caller reaches nobody.** The case asks for Bolna's Transfer Call tool; a live line must use it.
 - **Consent is a prompt rule, not a lock.** An earlier model filed without a real yes and invented its evidence. The current one passed those cases, once each.
 - **Claim ownership is a prompt rule.** The API returns any claim to anyone with the key; the check belongs in the API.
-- **Voice is not tested yet.** Results so far are from chat, so response time, speech recognition and the hang-up are unmeasured.
+- **Voice is lightly tested: five calls.** Two filed a claim. A Hindi call failed the identity check on misheard or misspoken details, and background speech once switched the language. A claim filed in Hindi and the injury handoff are not yet proven by voice.
 - Backup models are configured but have not been seen taking over.
-- Renewal requests are meant to be saved in the call record; that was empty in chat and needs a check on a voice call.
+- Renewal requests are meant to be saved in the call record; that was empty in chat. The field is filled in after voice calls, but a caller who asks for a renewal call has not been tried by voice.
