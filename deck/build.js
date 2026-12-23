@@ -12,7 +12,7 @@ const RESULTS = [
 ];
 const LATENCY = { median: "To be measured", worst: "To be measured", voice: "To be measured" };
 const SECTION = "[SECTION]";
-const CALL_LINK = "[CALL LINK TO BE ADDED]";
+const CALL_LINK = "https://sathishachilles.github.io/acko-motor-claim-voice-agent/";
 const RECORDING = "[60-SECOND RECORDING TO BE ADDED]";
 
 const pptxgen = require("pptxgenjs");
