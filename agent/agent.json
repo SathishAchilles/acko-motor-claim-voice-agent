@@ -27,6 +27,6 @@
     "hangup_after_LLMCall": true,
     "interruptible_hangup_message": false,
     "call_cancellation_prompt": "Call this to end the phone call. Call it BEFORE saying any closing words, with no text in the same turn; say the closing words after it answers. Without it the caller is left on a silent line.\nCall it in exactly these situations:\n1. Handing off to a colleague: someone is hurt, the caller disputes a decision or asks for a person, a check failed twice, or another rule says to do the HANDOFF.\n2. The caller needs nothing more: you asked if there is anything else and they said no, or they said goodbye.\nDo not call it when you need an answer, are only offering a transfer, or have just given a claim number or status. \"Okay\", \"yes\" or \"thanks\" on its own does not end the call.",
-    "incremental_delay": 600
+    "incremental_delay": 1200
   }
 }
