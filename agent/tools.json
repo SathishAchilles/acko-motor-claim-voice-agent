@@ -17,7 +17,7 @@
      },
      "dob": {
       "type": "string",
-      "description": "Date of birth as YYYY-MM-DD, like 1987-09-03."
+      "description": "Date of birth as YYYY-MM-DD. Convert it yourself from what the caller said: 3 September 1987 becomes 1987-09-03."
      }
     },
     "required": [
@@ -73,7 +73,7 @@
   {
    "name": "file_claim",
    "key": "custom_task",
-   "description": "Call this once, only for a verified active policy, and only after you read back policy number, date, damage type and description and the caller then said a clear yes. Never on hmm, maybe, silence or a correction. Never for a lapsed policy.",
+   "description": "Registers a new claim. FORBIDDEN until you have spoken a full read-back and the caller has replied yes to it. Having all the details is not enough: when you have the last detail, your next turn is always the read-back, never this tool. Verified active policy only. Call once.",
    "pre_call_message": {
     "en": "Thank you. I'm registering your claim now.",
     "hi": "धन्यवाद। मैं आपका क्लेम अभी दर्ज कर रही हूँ।"
@@ -81,13 +81,21 @@
    "parameters": {
     "type": "object",
     "properties": {
+     "read_back_quote": {
+      "type": "string",
+      "description": "Your own earlier message, copied from this conversation, that read back all four details and asked permission to register. Never compose it now. If no such message exists above, do not call this tool: speak the read-back instead."
+     },
+     "caller_reply_quote": {
+      "type": "string",
+      "description": "The caller's reply that came after that read-back, copied word for word. It must be a clear yes. If it is a correction, a new detail or unclear, do not call this tool: read all four back again."
+     },
      "policy_number": {
       "type": "string",
       "description": "The verified policy number, like POL-100101."
      },
      "incident_date": {
       "type": "string",
-      "description": "Date it happened as YYYY-MM-DD. Not after 2026-12-23."
+      "description": "Date it happened as YYYY-MM-DD, converted by you from what the caller said. Not after 2026-12-23."
      },
      "damage_type": {
       "type": "string",
@@ -99,6 +107,8 @@
      }
     },
     "required": [
+     "read_back_quote",
+     "caller_reply_quote",
      "policy_number",
      "incident_date",
      "damage_type",
@@ -119,7 +129,11 @@
      "damage_type": "%(damage_type)s",
      "description": "%(description)s"
     }
-   }
+   },
+   "evidence_only": [
+    "read_back_quote",
+    "caller_reply_quote"
+   ]
   },
   {
    "name": "transfer_to_human",

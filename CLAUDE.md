@@ -2,7 +2,7 @@
 **Core:** a policy holder who has just had an accident can get a claim number, or hear where a claim stands, in one call, without waiting for a human or repeating themselves.
 
 Mesa Voice AI final build, 23 Dec 2026. Submit by the end of the session (14:00). Built on Bolna, inbound, English and Hindi.
-**Status:** API probed. v0 agent created in Bolna (`BOLNA_AGENT_ID` in `.env`), not tested yet.
+**Status:** API probed. v0 agent created in Bolna (`BOLNA_AGENT_ID` in `.env`), chat-tested; see `evals/test-log.md`. No voice call or transfer proven yet.
 **Demo:** the Bolna agent calls the user's phone. No Telegram or email. Deck is the last job; the eval set is mandatory. Claude history is not submitted.
 
 | File | Holds |

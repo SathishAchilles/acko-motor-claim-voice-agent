@@ -16,7 +16,8 @@
 | Never retry `file_claim` | A retry could file twice | Some calls need a human | Ask Acko for a duplicate-safe API |
 | Ownership checked in the prompt | The API returns any claim to anyone with the key | A prompt rule can fail | **Move the check into the API** |
 | Simple agent, one prompt per language | Fastest to build and test | Hard-coded step control | Graph agent if steps get skipped |
-| gpt-4.1-mini; Sarvam speech in and out | Seen working on this account; handles mixed Hindi and English | Not compared with others today | Compare on real calls; Enterprise contract |
+| GPT-5.6 Terra; Sarvam speech in and out | GPT-4.1 mini failed to verify and retires 31 Dec; GPT-5.4 mini filed without consent and invented its evidence. Terra passed both cases | About $0.11 a minute against $0.06; response time not measured yet | Enforce the yes outside the model, then try a cheaper one |
+| Filing tool must quote the read-back and the yes | Leaves evidence in the log for review | Not a hard lock: a weaker model faked it | A server that checks the transcript before filing |
 | Backup models from other vendors | One vendor failing should not end the call | Configured, not seen taking over | Test failover |
 | No server or database | The sandbox is the record; nothing in the case needs one | No reporting | Add monitoring and sampled call review |
 | Call page on GitHub Pages | Uses only your own GitHub account | - | Acko's own phone line |
