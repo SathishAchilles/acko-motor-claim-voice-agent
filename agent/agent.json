@@ -1,0 +1,15 @@
+{
+  "name": "Acko - Motor Claim Line",
+  "languages": ["en", "hi"],
+  "active_language": "en",
+  "welcome": {
+    "en": "Hello, this is the Acko claims line. I'm an AI assistant. How can I help you today?",
+    "hi": "नमस्ते, यह Acko क्लेम लाइन है। मैं एक AI असिस्टेंट हूँ। बताइए, मैं आपकी क्या मदद करूँ?"
+  },
+  "handoff": {
+    "en": "Sure, let's continue in English.",
+    "hi": "ठीक है, हिंदी में बात करते हैं।"
+  },
+  "endpointing": 500,
+  "fallbacks": true
+}

@@ -58,7 +58,7 @@ Named reasons for low scores (L416-421): acting before the yes; IDs too fast or 
 
 One row per student. Late edits are not graded.
 
-## Ask Arvind
-1. The earlier Brief required a Telegram or email action, a one-page note, an eval set and a Claude history link. This case lists none of them. Are they still needed?
-2. If transfer does not connect on a web call, does showing it on a phone call count?
-3. Are the deck and eval set still needed before outside testing opens?
+## Answered by the user, 23 Dec
+1. No Telegram or email action. The eval set is mandatory. Claude history is not submitted.
+2. The demo is a phone call from the Bolna agent to the user's configured number.
+3. The deck is still required, but is the lowest priority until v0 works.

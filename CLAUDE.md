@@ -2,7 +2,8 @@
 **Core:** a policy holder who has just had an accident can get a claim number, or hear where a claim stands, in one call, without waiting for a human or repeating themselves.
 
 Mesa Voice AI final build, 23 Dec 2026. Submit by the end of the session (14:00). Built on Bolna, inbound, English and Hindi.
-**Status:** context base written. Nothing built, probed or tested yet.
+**Status:** API probed. v0 agent created in Bolna (`BOLNA_AGENT_ID` in `.env`), not tested yet.
+**Demo:** the Bolna agent calls the user's phone. No Telegram or email. Deck is the last job; the eval set is mandatory. Claude history is not submitted.
 
 | File | Holds |
 |---|---|
@@ -19,7 +20,7 @@ Mesa Voice AI final build, 23 Dec 2026. Submit by the end of the session (14:00)
 2. Verify, then one true fact spoken.
 3. File a claim after a clear yes. This is the core.
 4. Claim status with the ownership check.
-5. Transfer. **Test on a web call early**: the docs don't say it works there.
+5. Transfer, tested on a phone call. The transfer number must be a different phone from the one being called.
 6. Hindi, call page, deck, then the full test run.
 
 ## Differences from the skill's defaults

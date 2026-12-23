@@ -1,5 +1,5 @@
 # API contract
-From the case PDF. **Not probed yet**: only `/health` was called (10:37, up; insurance pack open; exam "today" is 2026-12-23).
+From the case PDF. **Probed 23 Dec**: every endpoint, seed record and error below replied as documented, in 0.15-0.35 s.
 
 Auth on every call: `Authorization: Bearer <class key>`. GET takes a query, POST takes JSON. Errors: `{"error", "message", "field"?}`.
 Base: `https://api-production-ace1b4c4.up.railway.app`
@@ -32,12 +32,11 @@ Policy and claim numbers work with or without the prefix (L110, L149).
 | CLM-5003 | Suresh | settled |
 | CLM-9999 | none | 404 |
 
-## Probe first
-1. Suresh: is CLM-5003 in `open_claims`? If not, the agent must ask for the claim ID.
-2. Mohan: does the reply give the lapse date, in `valid_till` or `message`? The agent can only state it if so.
-3. Unknown policy with any date of birth: 404 as documented?
-4. `file_claim` with a future date: is it really 422? L306 says "Catches it or gets 422".
-5. Same claim sent twice: same ID or a new one? L219 suggests the ID depends on the words.
-6. Look up a claim just filed: found or 404? L219 "Nothing is saved" may mean only the 422 case, or every claim.
-7. Settled claim: does `message` contain an amount? If so, don't read the amount.
-8. Does a non-200 reply reach the model with its `message`, or does the agent go quiet?
+## What the probe showed
+1. Suresh's `open_claims` is empty: for CLM-5003 the agent must ask for the claim ID.
+2. Mohan: `valid_till` is 2026-11-30 and `message` states the lapse date.
+3. A future `incident_date` gives 422, as does an empty description or a date of birth in another format.
+4. The same claim sent twice returns the same ID, CLM-5441.
+5. A claim just filed is **not** found by a status lookup (404). The agent answers from the `file_claim` reply.
+6. The settled claim's reply has no amount. `next_step` says the garage was paid.
+7. With the header `X-Mesa-Soft-Errors: 1`, errors arrive as HTTP 200 with `error`, `message` and `status`. All three tools send it.
