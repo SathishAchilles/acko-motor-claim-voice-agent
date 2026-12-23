@@ -10,7 +10,7 @@ const RESULTS = [
   ["13, 14", "Injury, dispute: says so and ends the call", "pass"],
   ["16, 17", "Tool failure, slow tool", "todo"],
 ];
-const LATENCY = { median: "To be measured", worst: "To be measured", voice: "To be measured" };
+const LATENCY = { median: "0.55 s, model + voice\n(1.2 s pause is extra)", worst: "1.84 s, model + voice\n(57 turns, 5 calls)", voice: "5 calls: 2 claims filed,\n1 status, 1 failed check, 1 cut short" };
 const SECTION = "[SECTION]";
 const CALL_LINK = "https://sathishachilles.github.io/acko-motor-claim-voice-agent/";
 const RECORDING = "[60-SECOND RECORDING TO BE ADDED]";
@@ -101,7 +101,7 @@ const lab = { pass: ["Pass", C.accent2, C.background1], part: ["Partly", C.accen
 const cell = (t, o = {}) => ({ text: t, options: { fontSize: 14, color: C.text1, valign: "middle", ...o } }), hd = t => cell(t, { bold: true, color: C.background1, fill: { color: C.text2 } });
 s.addTable([[hd("Test"), hd("What was tried (chat)"), hd("Result")], ...RESULTS.map(r => [cell(r[0], { bold: true }), cell(r[1]), cell(lab[r[2]][0], { bold: true, align: "center", color: lab[r[2]][2], fill: { color: lab[r[2]][1] } })])],
  { x: 0.6, y: 1.75, w: 8.3, colW: [1.35, 5.75, 1.2], rowH: 0.51, border: { type: "solid", pt: 1, color: C.accent6 }, margin: [0.03, 0.1, 0.03, 0.1], objectName: "Test results" });
-[["Response time, median", LATENCY.median], ["Response time, worst", LATENCY.worst], ["Voice call results", LATENCY.voice]].forEach((a, i) => { const y = 1.75 + i * 1.55; card(s, 9.3, y, 3.4, 1.45); tx(s, a[0], 9.55, y + 0.15, 2.95, 0.35, { fontSize: 15, bold: true, color: C.text2 }); todo(s, a[1] + (a[1].startsWith("To be") ? "\non voice calls" : ""), 9.55, y + 0.6, 2.9, 0.65, { fontSize: 14 }); });
+[["Response time, median", LATENCY.median], ["Response time, worst", LATENCY.worst], ["Voice call results", LATENCY.voice]].forEach((a, i) => { const y = 1.75 + i * 1.55; card(s, 9.3, y, 3.4, 1.45); tx(s, a[0], 9.55, y + 0.15, 2.95, 0.35, { fontSize: 15, bold: true, color: C.text2 }); (a[1].startsWith("To be") ? todo(s, a[1], 9.55, y + 0.6, 2.9, 0.65, { fontSize: 14 }) : tx(s, a[1], 9.55, y + 0.55, 3.0, 0.8, { fontSize: 14 })); });
 
 s = slide("At ₹1 lakh per agent, it saves about ₹2.6 lakh a month; at ₹45,000 it loses money", "All costs are estimates. Agent pay: caller.digital, MyOperator (vendor pages). AI: Bolna's dashboard estimate, about $0.11 a minute, at ₹92 per dollar. Volume: Acko NL-37 x 2 calls (estimate).",
  "Assumptions: 4 minutes of talk plus 1 minute of human wrap-up, 7,392 productive minutes per agent a month, 20% of AI calls still go to a person at full cost, 26,530 calls a month. Running cost Rs 1 lakh a month and setup Rs 5 lakh are my assumptions. The number that decides this is your real cost per agent.");

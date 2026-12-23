@@ -65,3 +65,16 @@ Run 5dd33e05, 146 seconds, $0.207. English.
 **Fix after this call:** the agent now runs `end_call` first and says its closing words after it. Speaking first left the line open.
 
 Chat checks on the new order, each ended by the agent: goodbye in English (after a status and after a new claim), goodbye in Hindi, injury in Hindi, dispute, wrong date of birth twice, accident before the lapse. The lapse case failed twice while the wording was being changed and passed once on the final wording. **Not yet confirmed by voice.**
+
+## Voice calls 3, 4 and 5
+| Run | What happened | Result |
+|---|---|---|
+| 99226bd4, 142 s, English | Claim status for CLM-5002, then asked about CLM-5003 | Pass. Correct status, refused the other customer's claim, and **ended the call itself after "Goodbye"**. Asked for the claim number twice before looking it up |
+| 1540ab21, 92 s, English to Hindi | Switched to Hindi. Heard 100110, then 100101; heard 15 May and 21 May 1980 | Handoff rule passed: two wrong dates, transfer line, agent ended the call. **No claim filed**: the details heard did not match. It gave "sorry to hear that" as the reason, which is the injury line |
+| 112fd219, 33 s | Background speech was taken as Hindi, then "We had a crash" switched it back to English. Caller hung up | Cut short. Shows that background speech can switch the language |
+
+**Fix after call 4:** when a check fails, the agent says back what it heard, and the handoff gives the right reason. Works in Hindi chat.
+
+**All five voice calls:** model plus voice start 549 ms median, 1,838 ms worst, 57 turns. The pause before replying (0.4 s in call 1, 0.6 s in calls 2 and 3, 1.2 s in calls 4 and 5), speech recognition and tool time are extra. $0.94 for 9.5 minutes, about $0.10 a minute.
+
+**Still not proven by voice:** a claim filed in Hindi, and the injury handoff.
