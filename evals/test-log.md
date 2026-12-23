@@ -52,3 +52,16 @@ The prompt changed several times today. Tests 2, 6-8, 10-13, 15, B, D and G pass
 | Asked "would you like its status?" | 7d01f6ac | Gives the status straight away |
 | Said "I'll check claim 5003" and stopped | 3c508066 | Must call the tool in the same turn, and use the caller's claim number even when there is no open claim |
 | Said the handoff line but did not end the call | a1507fc1 | Every handoff rule now names `end_call`; better, not certain |
+
+## Voice call 2, from the public call page
+Run 5dd33e05, 146 seconds, $0.207. English.
+| Check | Result |
+|---|---|
+| Policy number in pieces ("1", "10010", "1") | Pass. Joined to 100101, one lookup, no restart |
+| Date of birth | Pass. Asked once |
+| Claim filed after a yes | Pass. The first read-back was interrupted, so it read everything again, then filed. CLM-5243, 22 December |
+| Ends the call after goodbye | **Fail.** Said "Goodbye" without running `end_call`, then asked "are you still there?". The caller had to hang up |
+
+**Fix after this call:** the agent now runs `end_call` first and says its closing words after it. Speaking first left the line open.
+
+Chat checks on the new order, each ended by the agent: goodbye in English (after a status and after a new claim), goodbye in Hindi, injury in Hindi, dispute, wrong date of birth twice, accident before the lapse. The lapse case failed twice while the wording was being changed and passed once on the final wording. **Not yet confirmed by voice.**
