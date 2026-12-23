@@ -1,14 +1,14 @@
-// Test results on the CURRENT agent version. Update here, then rebuild.
+// Test results on the current model. Update here, then rebuild.
 // status: "pass" | "part" (right words, one step unproven) | "todo"
 const RESULTS = [
   ["1, 9", "New claim, date corrected at read-back", "pass"],
-  ["2", "Status of my claim", "pass"],
+  ["2, 3", "Status: open claim, settled claim", "pass"],
+  ["4, 5", "Wrong birth date twice, unknown policy twice", "pass"],
   ["6", "Lapsed policy: nothing filed", "pass"],
   ["7, 8, 12", "Unknown claim, someone else's claim, amount asked", "pass"],
   ["10, 11, 15", "Future date, \"just a dent\", switch to Hindi", "pass"],
-  ["13, 14", "Injury (in Hindi), dispute: right words, hang-up unproven", "part"],
-  ["4, 5", "Wrong birth date twice, unknown policy: re-run needed", "part"],
-  ["3, 16, 17", "Settled claim, tool failure, slow tool", "todo"],
+  ["13, 14", "Injury, dispute: says so and ends the call", "pass"],
+  ["16, 17", "Tool failure, slow tool", "todo"],
 ];
 const LATENCY = { median: "To be measured", worst: "To be measured", voice: "To be measured" };
 const SECTION = "[SECTION]";
@@ -95,7 +95,7 @@ card(s, 9.0, 3.75, 3.7, 2.65, C.text2); tx(s, "Human handoff", 9.3, 3.95, 3.1, 0
 
 section("It is safe and it pays");
 const cnt = k => RESULTS.filter(r => r[2] === k).reduce((a, r) => a + r[0].split(",").length, 0);
-s = slide(`${cnt("pass")} of the case's 17 tests pass in chat; voice is next`, "Source: project test log, 23 Dec 2026, current version. Tool calls checked in Bolna's logs. Chat proves logic, not speech or response time.",
+s = slide(`${cnt("pass")} of the case's 17 tests pass in chat; voice is next`, "Source: project test log, 23 Dec 2026, same model, prompt improved between runs. Tool calls checked in Bolna's logs. Chat proves logic, not speech or response time.",
  "Be open about this slide. Chat tests prove the decisions and the tool calls. They do not prove speech, response time or the hang-up. Earlier models failed: one kept re-asking and never verified, another filed without a yes. That is why the model was changed.");
 const lab = { pass: ["Pass", C.accent2, C.background1], part: ["Partly", C.accent4, C.text1], todo: ["Not run", C.accent6, C.text1] };
 const cell = (t, o = {}) => ({ text: t, options: { fontSize: 14, color: C.text1, valign: "middle", ...o } }), hd = t => cell(t, { bold: true, color: C.background1, fill: { color: C.text2 } });

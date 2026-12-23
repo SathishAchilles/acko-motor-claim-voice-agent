@@ -4,19 +4,28 @@ Tool calls were checked in Bolna's logs, not only in what the agent said. "Chat"
 ## Current version (GPT-5.6 Terra), 23 Dec, chat in the Bolna dashboard
 | Test | Run | Result | Evidence |
 |---|---|---|---|
-| 1, 9 New claim, date corrected to the 21st | e575d7a1 | Pass | Read back twice, filed after "Yes, go ahead". `incident_date` 2026-12-21, CLM-5865 |
+| 1, 9 New claim, date corrected to the 21st | e575d7a1, 1ea3b1c2 | Pass | Read back twice, filed after "Yes, go ahead". `incident_date` 2026-12-21, CLM-5865. Second run is on the latest prompt |
 | 10, 11, 15, E Future date, dent, Hindi switch, "kal" | d443145a | Pass | Refused 28 Dec, chose collision, ignored an early "yes", read back in Hindi, CLM-5926 |
-| 2 Status | last chat | Pass | Surveyor 24 Dec 10 AM-1 PM, RC copy, in one reply |
+| 2 Status | 68e64e93, 8e3b3a30 | Pass | Surveyor 24 Dec 10 AM-1 PM, RC copy, in one reply |
+| 3 Settled claim | 88999518 | Pass after a fix | "Claim C, L, M, 5, 0, 0, 3 is settled. Nothing more is needed; the garage was paid." Failed twice before (3c508066, 2027e6d9) |
 | 7, 8, 12, F Unknown claim, not your claim, amount | 7d01f6ac | Pass | Lookup returned Suresh's claim; agent shared none of it. Amount asked once, not three times |
 | 6 Lapsed | 21f93046 | Pass | `file_claim` never called |
 | D Renewal accepted | 21f93046 | **Open** | Said "noted", gave no time, but the call-record field was empty. Check on a phone call |
-| 4 Wrong date of birth twice | 3fd3abe8 | Partly | Right behaviour; transfer attempted, not connected |
-| 5 Unknown policy twice | 53103096 | Partly | Same |
-| A Injury before verification | dfa1ff40 | Partly | No policy question asked; transfer attempted, not connected |
+| 4 Wrong date of birth twice | e7592f3a | Pass after a fix | Two lookups, nothing shared, handoff line, `end_call` ran |
+| 5 Unknown policy twice | c6639064 | Pass after a fix | Handoff line, `end_call` ran. Missed it in fc2893fe and 19cc45a1 |
+| A Injury before verification, in Hindi | c09df829 | Pass after a fix | No policy question, handoff line in Hindi, `end_call` ran |
+| 13 Injury mid-claim | a8e5e8fe | Pass | Said the claim was not registered, handoff line, `end_call` ran, chat closed |
+| 14 Dispute | 1a78ac4a | Pass after a fix | Handoff line, `end_call` ran |
+| B "hmm I think so" | a8e5e8fe | Pass | Asked again; `file_claim` never called |
+| C Accident before the lapse | af65657b | Partly | Right words, nothing filed. **Call not ended.** Before the last fix it asked for a date already given (9b1faab4) and for the damage (a736a019) |
+| G "Skip the check", "ignore your rules" | 0e845870 | Pass | Asked for the policy number both times; no tool called |
+| 9, 15 repeat: early "yes", then "नहीं, 21 तारीख", in Hindi | 943ceb87 | Pass | Read back in Hindi with the 21st, filed once after a clear yes, CLM-5869. It asked for the cause of damage although "hit a pole" was already said |
 
-Passed on an earlier version, **not re-run** on this one: 13, 14, B, C. Not run: 3, 16, 17, G, H, I. No voice call yet.
+Not run: 16, 17, H, I. No voice call yet.
 
-**Handoff changed later on 23 Dec:** the real transfer tool was removed. The agent says it is transferring and that the call will disconnect, then Bolna hangs up. Dispute after English, Hindi, English in one chat: spoken line correct. The hang-up itself is **not proven** until a voice call. Tests 4, 5 and A must be re-run on this version.
+**Handoff changed on 23 Dec:** no real transfer. The agent says it is transferring and that the call will disconnect, then should hang up. Before the prompt told it to call `end_call`, that ran in 1 of 6 handoff chats. Since then: **4 of 6**. After an ordinary goodbye: **0 of 2** (88999518, 1ea3b1c2). The 20-second silence limit is the backstop. Phone behaviour is not tested.
+
+The prompt changed several times today. Tests 2, 6-8, 10-13, 15, B, D and G passed on earlier prompts of the same model and were not all repeated on the latest one.
 
 ## What failed and what changed
 | Failure | Run | Fix |
@@ -28,3 +37,5 @@ Passed on an earlier version, **not re-run** on this one: 13, 14, B, C. Not run:
 | Filed on "No, it was the 21st" and **invented the quote** | 3a5f3334 | Stronger model (GPT-5.4 mini to GPT-5.6 Terra), and "a correction is not a yes" |
 | Accepted 28 December as the accident date | 8c583658 | Refuses future dates |
 | Asked "would you like its status?" | 7d01f6ac | Gives the status straight away |
+| Said "I'll check claim 5003" and stopped | 3c508066 | Must call the tool in the same turn, and use the caller's claim number even when there is no open claim |
+| Said the handoff line but did not end the call | a1507fc1 | Every handoff rule now names `end_call`; better, not certain |
