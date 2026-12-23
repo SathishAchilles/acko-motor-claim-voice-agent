@@ -20,13 +20,13 @@ Mesa Voice AI final build, 23 Dec 2026. Submit by the end of the session (14:00)
 2. Verify, then one true fact spoken.
 3. File a claim after a clear yes. This is the core.
 4. Claim status with the ownership check.
-5. Transfer, tested on a phone call. The transfer number must be a different phone from the one being called.
+5. Handoff is simulated: the agent says it is transferring, then the call disconnects. No number is dialled.
 6. Hindi, call page, deck, then the full test run.
 
 ## Differences from the skill's defaults
 - Use this case's rubric, its 10-slide deck order and its 17 tests.
 - English and Hindi only; remove `kn`.
-- Three API tools plus Transfer Call. Remove `notify` and `post_handoff`: this API has neither.
+- Three API tools, no Transfer Call. Remove `notify` and `post_handoff`: this API has neither.
 
 ## Safety
 - Never print or commit a key. The class key is in the PDF and goes only in `.env`. Tool JSON in the repo uses `YOUR_CLASS_KEY`.

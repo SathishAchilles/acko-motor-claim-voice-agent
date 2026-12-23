@@ -16,7 +16,7 @@ Tool calls were checked in Bolna's logs, not only in what the agent said. "Chat"
 
 Passed on an earlier version, **not re-run** on this one: 13, 14, B, C. Not run: 3, 16, 17, G, H, I. No voice call yet.
 
-**Transfer in chat always fails** with "blocked by outbound URL policy". It can only be proven on a phone call.
+**Handoff changed later on 23 Dec:** the real transfer tool was removed. The agent says it is transferring and that the call will disconnect, then Bolna hangs up. Dispute after English, Hindi, English in one chat: spoken line correct. The hang-up itself is **not proven** until a voice call. Tests 4, 5 and A must be re-run on this version.
 
 ## What failed and what changed
 | Failure | Run | Fix |

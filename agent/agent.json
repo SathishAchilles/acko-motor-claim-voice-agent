@@ -1,6 +1,9 @@
 {
   "name": "Acko - Motor Claim Line",
-  "languages": ["en", "hi"],
+  "languages": [
+    "en",
+    "hi"
+  ],
   "active_language": "en",
   "welcome": {
     "en": "Hello, this is the Acko claims line. I'm an AI assistant. How can I help you today?",
@@ -14,5 +17,15 @@
   "fallbacks": true,
   "model": "gpt-5.6-terra",
   "fallback_model": "azure/gpt-5.4-mini",
-  "llm": {"temperature": 1, "reasoning_effort": "none", "verbosity": "low", "max_tokens": 250}
+  "llm": {
+    "temperature": 1,
+    "reasoning_effort": "none",
+    "verbosity": "low",
+    "max_tokens": 250
+  },
+  "task_config": {
+    "hangup_after_LLMCall": true,
+    "interruptible_hangup_message": false,
+    "call_cancellation_prompt": "Decide whether this phone call is finished. Look only at the assistant's most recent message.\nThe call is finished only if that message contains one of these closing lines:\n1. \"I'm transferring you to a colleague now. This call will disconnect.\"\n2. \"मैं आपकी कॉल अब एक सहकर्मी को ट्रांसफ़र कर रही हूँ। यह कॉल अब कट जाएगी।\"\n3. \"Thank you for calling Acko. Goodbye.\"\n4. \"Acko को कॉल करने के लिए धन्यवाद। नमस्ते।\"\nIf the assistant only asked whether to transfer, asked any question, or gave a claim number or status without a closing line, the call is not finished. A caller saying thanks, okay or yes does not finish the call."
+  }
 }

@@ -19,7 +19,7 @@
 | R13 | Incident date not in the future | L265 |
 | R14 | Failure line for a failed tool, and offer a human | L306, L327 |
 | R15 | Filler plays on a slow tool; agent waits and does not repeat the question | L313 |
-| R16 | Transfer Call tool added | L103, L338 |
+| R16 | Transfer Call tool added. **Not met by choice:** handoff is simulated, spoken then hang-up | L103, L338 |
 
 ## Lines that conflict or can be read two ways
 | Lines | Issue | Used |

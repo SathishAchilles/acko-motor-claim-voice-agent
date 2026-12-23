@@ -7,6 +7,8 @@
 | Lapsed policy, accident before the lapse | Transfer to a human; the agent does not judge cover | Some human time |
 | Renewal call | Agent notes it and promises no time | The caller gets no firm commitment |
 
+| Transfer (changed 23 Dec) | No real number is dialled. The agent says it is transferring the call and that the call will disconnect, then hangs up | **The caller reaches nobody.** The case asks for Bolna's Transfer Call tool (L103, L338). Say on the call page and in the deck that the handoff is simulated; a live line must use the real tool |
+
 ## Mine, change any you would not defend
 | Choice | Why | Gave up | At 10,000 calls a day |
 |---|---|---|---|

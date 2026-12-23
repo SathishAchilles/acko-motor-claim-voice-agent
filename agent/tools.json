@@ -134,36 +134,6 @@
     "read_back_quote",
     "caller_reply_quote"
    ]
-  },
-  {
-   "name": "transfer_to_human",
-   "key": "transfer_call",
-   "description": "Transfer the call to a person at once when someone is hurt, the caller disputes a decision, asks for a person, fails the date of birth check twice, gives a policy number that is not found twice, had the accident before the policy lapsed, or a claim could not be confirmed as registered.",
-   "pre_call_message": {
-    "en": "Connecting you now. Please stay on the line.",
-    "hi": "मैं आपको अभी जोड़ रही हूँ। कृपया लाइन पर बने रहें।"
-   },
-   "parameters": {
-    "type": "object",
-    "properties": {
-     "call_sid": {
-      "type": "string",
-      "description": "unique call id"
-     }
-    },
-    "required": [
-     "call_sid"
-    ]
-   },
-   "value": {
-    "method": "POST",
-    "url": null,
-    "api_token": null,
-    "param": {
-     "call_transfer_number": "${TRANSFER_NUMBER}",
-     "call_sid": "%(call_sid)s"
-    }
-   }
   }
  ]
 }
